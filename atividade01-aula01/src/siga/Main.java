@@ -23,11 +23,8 @@ public class Main {
         }
         imprimirAluno(a1);
 
-        Professor p1 = new Professor();
-        p1.nome = "Ana Pereira";
-        p1.siape = "SP12345";
-        p1.ativo = true;
-        System.out.println("Professor: " + p1.nome + " (SIAPE " + p1.siape + ")");
+        Professor p1 = new Professor("Ana Pereira", "SP12345");
+        System.out.println("Professor: " + p1.getNome() + " (SIAPE " + p1.getSiape() + ")");
     }
 
     private static void imprimirAluno(Aluno aluno) {

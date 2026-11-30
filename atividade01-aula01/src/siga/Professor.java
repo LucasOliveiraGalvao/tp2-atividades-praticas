@@ -1,8 +1,15 @@
 package siga;
 
-public class Professor {
+public class Professor extends Pessoa {
 
-    public String nome;
-    public String siape;
-    public boolean ativo;
+    private String siape;
+
+    public Professor(String nome, String siape) {
+        super(nome);
+        this.siape = siape;
+    }
+
+    public String getSiape() {
+        return siape;
+    }
 }
