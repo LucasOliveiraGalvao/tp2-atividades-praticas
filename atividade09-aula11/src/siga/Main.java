@@ -9,10 +9,10 @@ public class Main {
         System.out.println("1) Relatorios: uma subclasse por combinacao");
         Relatorio[] variantes = {
             new RelatorioDeAlunos(),
-            new RelatorioComCabecalho(),
-            new RelatorioComNumeracao(),
-            new RelatorioComCabecalhoENumeracao(),
-            new RelatorioComCabecalhoENumeracaoEMarcaDagua()
+            new ComCabecalho(new RelatorioDeAlunos()),
+            new ComNumeracao(new RelatorioDeAlunos()),
+            new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos())),
+            new ComMarcaDagua(new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos())))
         };
         for (Relatorio r : variantes) {
             System.out.println("   --- " + r.getClass().getSimpleName() + " ---");
