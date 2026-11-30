@@ -8,7 +8,8 @@ public class Main {
         CriadorPainel[] criadores = {
             new CriadorPainelAluno(),
             new CriadorPainelProfessor(),
-            new CriadorPainelCoordenador()
+            new CriadorPainelCoordenador(),
+            new CriadorPainelSecretaria()
         };
 
         for (CriadorPainel criador : criadores) {
