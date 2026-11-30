@@ -3,29 +3,21 @@ package siga;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== SIGA - Aula 11: Decorator e Composite (codigo inicial) ===");
+        System.out.println("=== SIGA - Aula 11: Decorator e Composite ===");
 
         System.out.println();
-        System.out.println("1) Relatorios: uma subclasse por combinacao");
-        Relatorio[] variantes = {
-            new RelatorioDeAlunos(),
-            new ComCabecalho(new RelatorioDeAlunos()),
-            new ComNumeracao(new RelatorioDeAlunos()),
-            new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos())),
-            new ComMarcaDagua(new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos())))
-        };
-        for (Relatorio r : variantes) {
-            System.out.println("   --- " + r.getClass().getSimpleName() + " ---");
-            for (String linha : r.gerar().split("\n")) {
-                System.out.println("   " + linha);
-            }
-        }
-        System.out.println("   >> DESLIZE 1: sao 4 subclasses para 3 caracteristicas opcionais,");
-        System.out.println("      e faltam as combinacoes que ninguem pediu ainda. Com 3 opcionais");
-        System.out.println("      independentes seriam 8 classes; com 4, seriam 16.");
-        System.out.println("   >> DESLIZE 2: o texto do cabecalho esta escrito em TRES classes.");
+        System.out.println("1) Relatorios montados com decoradores");
 
+        Relatorio oficial = new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos()));
+        mostrar("Oficial (cabecalho + numeracao)", oficial);
+
+        Relatorio rascunho = new ComMarcaDagua(new ComNumeracao(new RelatorioDeAlunos()));
+        mostrar("Rascunho (numeracao + marca d'agua)", rascunho);
+
+        Relatorio completo = new ComMarcaDagua(new ComCabecalho(new ComNumeracao(new RelatorioDeAlunos())));
+        mostrar("Completo (os tres)", completo);
         System.out.println();
+
         System.out.println("2) Estrutura curricular percorrida com instanceof");
         Modulo curso = new Modulo("DSM - Desenvolvimento de Software Multiplataforma");
 
@@ -50,5 +42,12 @@ public class Main {
 
         System.out.println();
         System.out.println("Sua tarefa: ver o README.md e a ficha de atividade pratica.");
+    }
+
+    private static void mostrar(String titulo, Relatorio relatorio) {
+        System.out.println("   --- " + titulo + " ---");
+        for (String linha : relatorio.gerar().split("\n")) {
+            System.out.println("   " + linha);
+        }
     }
 }
