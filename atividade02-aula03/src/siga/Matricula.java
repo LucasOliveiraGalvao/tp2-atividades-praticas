@@ -5,13 +5,13 @@ public class Matricula {
     private Aluno aluno;
     private double valorBase;
     private Desconto desconto;
+    private Gravador gravador;
 
-    private GravadorMySQL gravador = new GravadorMySQL();
-
-    public Matricula(Aluno aluno, double valorBase, Desconto desconto) {
+    public Matricula(Aluno aluno, double valorBase, Desconto desconto, Gravador gravador) {
         this.aluno = aluno;
         this.valorBase = valorBase;
         this.desconto = desconto;
+        this.gravador = gravador;
     }
 
     public double calcularMensalidade() {

@@ -24,15 +24,17 @@ public class Main {
 
         System.out.println();
 
-        Matricula m1 = new Matricula(alunos.get(0), 1000.0, new DescontoBolsista());
-        Matricula m2 = new Matricula(alunos.get(1), 1000.0, new SemDesconto());
+        Gravador mysql = new GravadorMySQL();
+        Matricula m1 = new Matricula(alunos.get(0), 1000.0, new DescontoBolsista(), mysql);
+        Matricula m2 = new Matricula(alunos.get(1), 1000.0, new SemDesconto(), mysql);
         System.out.println("Mensalidade (bolsista): " + m1.calcularMensalidade());
         System.out.println("Mensalidade (sem desconto): " + m2.calcularMensalidade());
 
-        Matricula m3 = new Matricula(alunos.get(2), 1000.0, new DescontoConvenio());
+        Matricula m3 = new Matricula(alunos.get(2), 1000.0, new DescontoConvenio(), new GravadorMemoria());
         System.out.println("Mensalidade (convenio): " + m3.calcularMensalidade());
 
         m1.salvar();
         m2.salvar();
+        m3.salvar();
     }
 }
