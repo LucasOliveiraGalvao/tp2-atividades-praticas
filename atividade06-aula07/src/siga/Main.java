@@ -5,7 +5,14 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== SIGA - Atividade de Persistencia e DAO ===\n");
 
-        AlunoDAO dao = new AlunoDAOMemoria();
+        System.out.println("--- Usando o DAO em memoria ---");
+        executar(new AlunoDAOMemoria());
+
+        System.out.println("\n--- Usando o DAO com SQL ---");
+        executar(new AlunoDAOSql());
+    }
+
+    private static void executar(AlunoDAO dao) {
         ServicoMatricula servico = new ServicoMatricula(dao);
 
         servico.matricular(new Aluno("Maria Silva", "2026001", 8.5));
