@@ -25,6 +25,16 @@ public class Main {
 
         Professor p1 = new Professor("Ana Pereira", "SP12345");
         System.out.println("Professor: " + p1.getNome() + " (SIAPE " + p1.getSiape() + ")");
+
+        Turma turma = new Turma("DSM-2A", p1);
+        turma.adicionarAluno(a1);
+        turma.adicionarAluno(new Aluno("Carlos Almeida", "2026003", 7.0));
+        System.out.println();
+        System.out.println("Turma " + turma.getCodigo() + " - professora " + turma.getProfessor().getNome());
+        for (Aluno aluno : turma.getAlunos()) {
+            imprimirAluno(aluno);
+        }
+        System.out.println("Media da turma: " + turma.calcularMediaDaTurma());
     }
 
     private static void imprimirAluno(Aluno aluno) {
