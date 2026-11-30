@@ -27,7 +27,7 @@ public class AlunoDAOMemoria implements AlunoDAO {
 
     @Override
     public List<Aluno> listarTodos() {
-        return armazem;
+        return new ArrayList<>(armazem);
     }
 
     @Override
@@ -43,6 +43,9 @@ public class AlunoDAOMemoria implements AlunoDAO {
     @Override
     public void remover(String matricula) {
         Aluno encontrado = buscarPorMatricula(matricula);
+        if (encontrado == null) {
+            throw new IllegalStateException("Aluno nao encontrado: " + matricula);
+        }
         armazem.remove(encontrado);
     }
 }
