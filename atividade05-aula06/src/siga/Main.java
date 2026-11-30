@@ -3,9 +3,9 @@ package siga;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== SIGA - Atividade de Padrões Criacionais  ===\n");
+        System.out.println("=== SIGA - Atividade de Padroes Criacionais ===\n");
 
-        AcessoDados acesso = new AcessoDados();
+        AcessoDados acesso = AcessoDados.getInstancia();
         acesso.conectar(new FabricaMySQL());
         System.out.println();
         acesso.conectar(new FabricaPostgreSQL());
@@ -21,5 +21,9 @@ public class Main {
 
         Consulta simples = new ConsultaBuilder("professor").construir();
         System.out.println("Consulta simples: " + simples.getSql());
+
+        AcessoDados outro = AcessoDados.getInstancia();
+        System.out.println();
+        System.out.println("E a mesma instancia? " + (acesso == outro));
     }
 }
