@@ -3,24 +3,42 @@ package siga;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Modulo {
+public class Modulo implements ItemCurricular {
 
     private final String nome;
-    private final List<Object> filhos = new ArrayList<>();
+    private final List<ItemCurricular> filhos = new ArrayList<>();
 
     public Modulo(String nome) {
         this.nome = nome;
     }
 
+    public void adicionar(ItemCurricular item) {
+        filhos.add(item);
+    }
+
+    public void remover(ItemCurricular item) {
+        filhos.remove(item);
+    }
+
+    @Override
     public String getNome() {
         return nome;
     }
 
-    public void adicionar(Object filho) {
-        filhos.add(filho);
+    @Override
+    public int getCargaHoraria() {
+        int total = 0;
+        for (ItemCurricular filho : filhos) {
+            total += filho.getCargaHoraria();
+        }
+        return total;
     }
 
-    public List<Object> getFilhos() {
-        return filhos;
+    @Override
+    public void imprimir(int nivel) {
+        System.out.println("  ".repeat(nivel) + "[" + nome + "]");
+        for (ItemCurricular filho : filhos) {
+            filho.imprimir(nivel + 1);
+        }
     }
 }

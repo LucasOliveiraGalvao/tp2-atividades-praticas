@@ -4,7 +4,6 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("=== SIGA - Aula 11: Decorator e Composite ===");
-
         System.out.println();
         System.out.println("1) Relatorios montados com decoradores");
 
@@ -18,7 +17,7 @@ public class Main {
         mostrar("Completo (os tres)", completo);
         System.out.println();
 
-        System.out.println("2) Estrutura curricular percorrida com instanceof");
+        System.out.println("2) Estrutura curricular com Composite");
         Modulo curso = new Modulo("DSM - Desenvolvimento de Software Multiplataforma");
 
         Modulo primeiro = new Modulo("1o semestre");
@@ -33,15 +32,12 @@ public class Main {
         curso.adicionar(segundo);
         curso.adicionar(new Disciplina("Projeto Integrador", 40));
 
-        GradeCurricular grade = new GradeCurricular();
-        grade.imprimir(curso, 1);
-        System.out.println("   Carga total: " + grade.calcularCarga(curso) + "h");
-        System.out.println("   >> DESLIZE 3: a travessia com instanceof aparece DUAS vezes,");
-        System.out.println("      uma em calcularCarga e outra em imprimir. Uma terceira");
-        System.out.println("      operacao exigiria uma terceira copia.");
+        mostrarGrade(curso);
+    }
 
-        System.out.println();
-        System.out.println("Sua tarefa: ver o README.md e a ficha de atividade pratica.");
+    private static void mostrarGrade(ItemCurricular item) {
+        item.imprimir(1);
+        System.out.println("   Carga total: " + item.getCargaHoraria() + "h");
     }
 
     private static void mostrar(String titulo, Relatorio relatorio) {
