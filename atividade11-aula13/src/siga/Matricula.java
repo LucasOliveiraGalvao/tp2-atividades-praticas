@@ -4,7 +4,7 @@ public class Matricula {
 
     private final Aluno aluno;
     private final String codigoTurma;
-    private String situacao = "PRE_MATRICULADA";
+    private EstadoMatricula estado = new PreMatriculada();
 
     public Matricula(Aluno aluno, String codigoTurma) {
         this.aluno = aluno;
@@ -20,37 +20,22 @@ public class Matricula {
     }
 
     public String getSituacao() {
-        return situacao;
+        return estado.getNome();
+    }
+
+    void mudarPara(EstadoMatricula novoEstado) {
+        this.estado = novoEstado;
     }
 
     public void confirmar() {
-        if (situacao.equals("PRE_MATRICULADA")) {
-            situacao = "CONFIRMADA";
-        } else if (situacao.equals("TRANCADA")) {
-            situacao = "CONFIRMADA";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel confirmar uma matricula " + situacao);
-        }
+        estado.confirmar(this);
     }
 
     public void trancar() {
-        if (situacao.equals("CONFIRMADA")) {
-            situacao = "TRANCADA";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel trancar uma matricula " + situacao);
-        }
+        estado.trancar(this);
     }
 
     public void cancelar() {
-        if (situacao.equals("PRE_MATRICULADA")
-                || situacao.equals("CONFIRMADA")
-                || situacao.equals("TRANCADA")) {
-            situacao = "CANCELADA";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel cancelar uma matricula " + situacao);
-        }
+        estado.cancelar(this);
     }
 }
