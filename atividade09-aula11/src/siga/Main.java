@@ -28,6 +28,10 @@ public class Main {
         segundo.adicionar(new Disciplina("Tecnicas de Programacao II", 80));
         segundo.adicionar(new Disciplina("Desenvolvimento Web II", 80));
 
+        Modulo optativas = new Modulo("Optativas");
+        optativas.adicionar(new Disciplina("Ingles Tecnico", 40));
+        segundo.adicionar(optativas);
+
         curso.adicionar(primeiro);
         curso.adicionar(segundo);
         curso.adicionar(new Disciplina("Projeto Integrador", 40));
