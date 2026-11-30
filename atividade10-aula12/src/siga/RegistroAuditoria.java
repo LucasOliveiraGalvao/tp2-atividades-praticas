@@ -1,8 +1,9 @@
 package siga;
 
-public class RegistroAuditoria {
+public class RegistroAuditoria implements OuvinteMatricula {
 
-    public void registrar(String operacao, String matriculaAluno) {
-        System.out.println("   [auditoria] " + operacao + " - " + matriculaAluno);
+    @Override
+    public void aoMatricular(Matricula matricula, boolean turmaLotada) {
+        System.out.println("   [auditoria] MATRICULA - " + matricula.getAluno().getMatricula());
     }
 }
