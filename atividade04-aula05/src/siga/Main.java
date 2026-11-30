@@ -5,12 +5,15 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== SIGA - Atividade Factory ===\n");
 
-        GerenciadorLogin login = new GerenciadorLogin();
+        CriadorPainel[] criadores = {
+            new CriadorPainelAluno(),
+            new CriadorPainelProfessor(),
+            new CriadorPainelCoordenador()
+        };
 
-        login.montarPainel("ALUNO");
-        System.out.println();
-        login.montarPainel("PROFESSOR");
-        System.out.println();
-        login.montarPainel("COORDENADOR");
+        for (CriadorPainel criador : criadores) {
+            criador.abrirPainel();
+            System.out.println();
+        }
     }
 }
