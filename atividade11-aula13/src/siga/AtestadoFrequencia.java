@@ -1,23 +1,19 @@
 package siga;
 
-import java.time.LocalDate;
+public class AtestadoFrequencia extends DocumentoAcademico {
 
-public class AtestadoFrequencia {
+    @Override
+    protected String tipo() {
+        return "ATESTADO";
+    }
 
-    public String emitir(Aluno aluno) {
-        if (!aluno.isRegular()) {
-            throw new IllegalStateException(
-                    "Aluno irregular: " + aluno.getMatricula());
-        }
+    @Override
+    protected String corpo(Aluno aluno) {
+        return "ATESTADO DE FREQUENCIA\n" + aluno.getNome();
+    }
 
-        StringBuilder documento = new StringBuilder();
-        documento.append("FATEC DE PORTO FERREIRA\n");
-        documento.append("Sistema de Gestao Academica\n---\n");
-        documento.append("ATESTADO DE FREQUENCIA\n")
-                 .append(aluno.getNome());
-        documento.append("\n---\nEmitido em ").append(LocalDate.now());
-
-        LogAcademico.registrar("ATESTADO", aluno);
-        return documento.toString();
+    @Override
+    protected boolean precisaAssinatura() {
+        return false;
     }
 }
