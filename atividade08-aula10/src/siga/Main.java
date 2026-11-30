@@ -43,6 +43,5 @@ public class Main {
         System.out.println("   Agora a tela so conhece a fachada.");
 
         System.out.println();
-        System.out.println("Sua tarefa: ver o README.md e a ficha de atividade prática.");
     }
 }
