@@ -15,4 +15,8 @@ public abstract class EstadoMatricula {
     public void cancelar(Matricula matricula) {
         throw new IllegalStateException("Nao e possivel cancelar uma matricula " + getNome());
     }
+
+    public void concluir(Matricula matricula) {
+        throw new IllegalStateException("Nao e possivel concluir uma matricula " + getNome());
+    }
 }

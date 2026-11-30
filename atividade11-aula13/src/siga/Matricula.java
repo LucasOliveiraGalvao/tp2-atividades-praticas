@@ -38,4 +38,8 @@ public class Matricula {
     public void cancelar() {
         estado.cancelar(this);
     }
+
+    public void concluir() {
+        estado.concluir(this);
+    }
 }

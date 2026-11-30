@@ -45,8 +45,15 @@ public class Main {
             System.out.println("   [erro] " + e.getMessage());
         }
 
-        System.out.println();
-        System.out.println("Sua tarefa: ver o README.md e a ficha de atividade pratica.");
+        Matricula outra = new Matricula(regular, "DSM-2B");
+        outra.confirmar();
+        outra.concluir();
+        System.out.println("   outra matricula apos confirmar e concluir: " + outra.getSituacao());
+        try {
+            outra.trancar();
+        } catch (IllegalStateException e) {
+            System.out.println("   [erro] " + e.getMessage());
+        }
     }
 
     private static String recuar(String texto) {

@@ -16,4 +16,9 @@ public class Confirmada extends EstadoMatricula {
     public void cancelar(Matricula matricula) {
         matricula.mudarPara(new Cancelada());
     }
+
+    @Override
+    public void concluir(Matricula matricula) {
+        matricula.mudarPara(new Concluida());
+    }
 }
