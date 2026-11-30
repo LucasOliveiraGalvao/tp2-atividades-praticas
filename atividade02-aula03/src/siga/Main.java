@@ -24,10 +24,13 @@ public class Main {
 
         System.out.println();
 
-        Matricula m1 = new Matricula(alunos.get(0), 1000.0, "BOLSISTA");
-        Matricula m2 = new Matricula(alunos.get(1), 1000.0, "NENHUM");
+        Matricula m1 = new Matricula(alunos.get(0), 1000.0, new DescontoBolsista());
+        Matricula m2 = new Matricula(alunos.get(1), 1000.0, new SemDesconto());
         System.out.println("Mensalidade (bolsista): " + m1.calcularMensalidade());
         System.out.println("Mensalidade (sem desconto): " + m2.calcularMensalidade());
+
+        Matricula m3 = new Matricula(alunos.get(2), 1000.0, new DescontoConvenio());
+        System.out.println("Mensalidade (convenio): " + m3.calcularMensalidade());
 
         m1.salvar();
         m2.salvar();

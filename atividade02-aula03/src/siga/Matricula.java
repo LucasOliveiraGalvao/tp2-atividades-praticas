@@ -4,30 +4,22 @@ public class Matricula {
 
     private Aluno aluno;
     private double valorBase;
-    private String tipoDesconto;
+    private Desconto desconto;
 
     private GravadorMySQL gravador = new GravadorMySQL();
 
-    public Matricula(Aluno aluno, double valorBase, String tipoDesconto) {
+    public Matricula(Aluno aluno, double valorBase, Desconto desconto) {
         this.aluno = aluno;
         this.valorBase = valorBase;
-        this.tipoDesconto = tipoDesconto;
+        this.desconto = desconto;
     }
 
     public double calcularMensalidade() {
-        if (tipoDesconto.equals("BOLSISTA")) {
-            return valorBase * 0.5;
-        } else if (tipoDesconto.equals("CONVENIO")) {
-            return valorBase * 0.8;
-        } else if (tipoDesconto.equals("FUNCIONARIO")) {
-            return valorBase * 0.7;
-        } else {
-            return valorBase;
-        }
+        return desconto.aplicar(valorBase);
     }
 
     public void salvar() {
-        gravador.gravar("Matrícula de " + aluno.getNome()
+        gravador.gravar("Matricula de " + aluno.getNome()
                 + " - mensalidade: " + calcularMensalidade());
     }
 }
