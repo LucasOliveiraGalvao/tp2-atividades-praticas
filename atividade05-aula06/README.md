@@ -1,4 +1,4 @@
-# Atividade 5 - Aula 6
+# Atividade 5 
 
 Essa atividade era sobre padrões criacionais: Singleton, Abstract Factory e Builder.
 
