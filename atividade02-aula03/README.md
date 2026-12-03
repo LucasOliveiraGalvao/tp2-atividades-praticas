@@ -1,4 +1,4 @@
-# Atividade 2 - Aula 3
+# Atividade 2
 
 Essa atividade era sobre os princípios SOLID. Eu peguei um código que fazia tudo numa classe só e fui separando.
 
