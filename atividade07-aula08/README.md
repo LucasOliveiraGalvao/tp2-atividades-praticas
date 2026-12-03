@@ -1,4 +1,4 @@
-# Atividade 7 - Aula 8
+# Atividade 7 
 
 Criei o ServicoAluno, que usa o AlunoDAO. Coloquei um método validar que confere se o nome não está vazio e se a média está entre 0 e 10. No consultar, se o aluno não existe ele dá erro em vez de devolver null.
 
