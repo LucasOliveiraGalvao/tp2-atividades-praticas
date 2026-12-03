@@ -1,4 +1,4 @@
-# Atividade 8 - Aula 10
+# Atividade 8 
 
 Essa atividade era sobre os padrões Adapter e Facade.
 
