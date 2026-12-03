@@ -1,4 +1,4 @@
-# Atividade 9 - Aula 11
+# Atividade 9
 
 Essa atividade era sobre os padrões Decorator e Composite.
 
