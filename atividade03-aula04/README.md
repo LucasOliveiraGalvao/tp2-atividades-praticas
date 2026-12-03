@@ -1,4 +1,4 @@
-# Atividade 3 - Aula 4
+# Atividade 3 
 
 Primeiro fiz o diagrama de classes com Pessoa, Aluno, Professor, Turma, Disciplina e Matricula. Cada classe tem o nome, os atributos e os métodos, e coloquei a visibilidade: + é público, - é privado e # é protegido. Coloquei nome e ativo como # na Pessoa porque as classes filhas usam.
 
