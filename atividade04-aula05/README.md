@@ -1,4 +1,4 @@
-# Atividade 4 - Aula 5
+# Atividade 4 
 
 No começo tinha uma classe GerenciadorLogin que escolhia qual painel abrir (aluno, professor ou coordenador) usando if. Primeiro tentei tirar isso para uma classe FabricaPainel, e depois troquei pelo Factory Method de verdade.
 
