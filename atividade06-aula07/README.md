@@ -1,4 +1,4 @@
-# Atividade 6 - Aula 7
+# Atividade 6
 
 Essa atividade era sobre persistência e o padrão DAO.
 
