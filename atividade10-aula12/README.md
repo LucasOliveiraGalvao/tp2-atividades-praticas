@@ -1,4 +1,4 @@
-# Atividade 10 - Aula 12
+# Atividade 10 
 
 Essa atividade era sobre os padrões Strategy e Observer.
 
